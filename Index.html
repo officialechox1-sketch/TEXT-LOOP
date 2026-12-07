@@ -1,0 +1,566 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11101b">
+<meta name="description" content="Text Loop - Repeat your message and copy it instantly.">
+<title>TEXT LOOP — Repeat. Copy. Send.</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #11101b;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+.ambient {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  filter: blur(110px);
+  opacity: .2;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.ambient.one {
+  background: #ff4d9d;
+  top: -150px;
+  left: -100px;
+}
+
+.ambient.two {
+  background: #7755ff;
+  right: -150px;
+  bottom: 0;
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0 22px;
+  border-bottom: 1px solid #292536;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.logo span {
+  color: #ff70ad;
+}
+
+.status {
+  color: #aaa4bb;
+  font-size: 12px;
+}
+
+.hero {
+  text-align: center;
+  padding: 55px 0 35px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 8px 15px;
+  border: 1px solid #58314c;
+  border-radius: 30px;
+  color: #ff8abb;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+h1 {
+  font-size: clamp(43px, 10vw, 65px);
+  line-height: 1;
+  margin: 22px 0 15px;
+  letter-spacing: -3px;
+}
+
+h1 span {
+  background: linear-gradient(90deg,#ff70ad,#ae8bff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: #aaa4bb;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.card {
+  background: #201d2e;
+  border: 1px solid #353044;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 20px 60px #0005;
+}
+
+.card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.small-title {
+  color: #ff70ad;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 7px;
+}
+
+h2 {
+  font-size: 23px;
+}
+
+.infinity {
+  font-size: 40px;
+  color: #b18fff;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+textarea, input {
+  width: 100%;
+  background: #171522;
+  border: 1px solid #393448;
+  border-radius: 11px;
+  color: white;
+  padding: 14px;
+  outline: none;
+  font-size: 15px;
+}
+
+textarea:focus, input:focus {
+  border-color: #ff70ad;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  color: #888296;
+  font-size: 10px;
+  margin-top: 7px;
+  gap: 8px;
+}
+
+.count-heading {
+  margin-top: 25px;
+}
+
+.count-box {
+  display: flex;
+  align-items: center;
+  background: #171522;
+  border: 1px solid #393448;
+  border-radius: 11px;
+  overflow: hidden;
+  height: 52px;
+}
+
+.count-box button {
+  height: 100%;
+  width: 55px;
+  border: none;
+  background: transparent;
+  color: #b18fff;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.count-box input {
+  border: none;
+  text-align: center;
+  font-size: 19px;
+  font-weight: bold;
+  background: transparent;
+  border-radius: 0;
+  appearance: textfield;
+}
+
+.count-box input::-webkit-inner-spin-button {
+  display: none;
+}
+
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px 0 23px;
+}
+
+.presets button {
+  flex: 1;
+  min-width: 55px;
+  padding: 10px 5px;
+  border: 1px solid #393448;
+  background: #292536;
+  color: #ccc5db;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.presets button.active {
+  background: #4b2944;
+  color: #ff9ac5;
+  border-color: #ff70ad;
+}
+
+.generate {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(100deg,#ff70ad,#ad8bff);
+  color: #211526;
+  font-size: 15px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.generate:active, .copy:active {
+  transform: scale(.98);
+}
+
+.result {
+  margin-top: 25px;
+  padding-top: 23px;
+  border-top: 1px solid #393448;
+  display: none;
+}
+
+.result-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.badge {
+  font-size: 11px;
+  padding: 8px 11px;
+  border-radius: 20px;
+  background: #39304e;
+  color: #d2bbff;
+}
+
+#output {
+  min-height: 150px;
+  max-height: 260px;
+  font-size: 12px;
+  white-space: pre;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.copy {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(100deg,#ff70ad,#ad8bff);
+  color: #211526;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.download {
+  padding: 12px;
+  background: #302b40;
+  border: 1px solid #484057;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.hint {
+  text-align: center;
+  font-size: 11px;
+  color: #9992aa;
+  margin-top: 12px;
+}
+
+.privacy {
+  text-align: center;
+  color: #898397;
+  font-size: 11px;
+  margin: 22px 0 0;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 0;
+  color: #888296;
+  font-size: 12px;
+}
+
+footer span {
+  color: #ff70ad;
+}
+
+@media(max-width:450px) {
+  body { padding: 12px; }
+  .card { padding: 19px 15px; }
+  h1 { font-size: 48px; }
+  .actions { flex-direction: column; }
+  .download { padding: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="ambient one"></div>
+<div class="ambient two"></div>
+
+<div class="container">
+
+<header>
+  <div class="logo">TEXT<span>LOOP</span></div>
+  <div class="status">● Free text tool</div>
+</header>
+
+<section class="hero">
+  <div class="tag">✦ SAY IT AGAIN</div>
+  <h1>Your words,<br><span>on repeat.</span></h1>
+  <p>One message. As many times as you want.<br>Make it, copy it, send it.</p>
+</section>
+
+<section class="card">
+
+  <div class="card-heading">
+    <div>
+      <div class="small-title">THE GENERATOR</div>
+      <h2>Create your text loop</h2>
+    </div>
+    <div class="infinity">∞</div>
+  </div>
+
+  <label for="message">Your message</label>
+
+  <textarea id="message" maxlength="2000"
+    placeholder="Type something... e.g. Sorry"></textarea>
+
+  <div class="meta">
+    <span>Your text stays exactly as typed.</span>
+    <span id="characters">0 / 2,000</span>
+  </div>
+
+  <div class="count-heading">
+    <label for="count">Repeat how many times?</label>
+  </div>
+
+  <div class="count-box">
+    <button type="button" id="minus">−</button>
+    <input type="number" id="count" min="1"
+      max="10000" value="100">
+    <button type="button" id="plus">+</button>
+  </div>
+
+  <div class="presets">
+    <button data-count="10">10</button>
+    <button data-count="50">50</button>
+    <button data-count="100" class="active">100</button>
+    <button data-count="500">500</button>
+    <button data-count="1000">1K</button>
+    <button data-count="5000">5K</button>
+  </div>
+
+  <button class="generate" id="generate">
+    Generate Text ↗
+  </button>
+
+  <div class="result" id="result">
+
+    <div class="result-top">
+      <div>
+        <div class="small-title">YOUR TEXT IS READY</div>
+        <h2>Loop generated</h2>
+      </div>
+      <div class="badge" id="badge">100 lines</div>
+    </div>
+
+    <textarea id="output" readonly></textarea>
+
+    <div class="actions">
+      <button class="copy" id="copy">▢ Copy All Text</button>
+      <button class="download" id="download">Download .txt</button>
+    </div>
+
+    <div class="hint" id="hint">
+      Every repetition is on its own new line.
+    </div>
+
+  </div>
+
+  <div class="privacy">
+    🔒 Your text stays in your browser. Nothing is uploaded.
+  </div>
+
+</section>
+
+<footer>
+  Made for the things you really mean. <span>♥</span>
+  <br><br>
+  TEXT LOOP · REPEAT. COPY. SEND.
+</footer>
+
+</div>
+
+<script>
+const message = document.getElementById("message");
+const count = document.getElementById("count");
+const result = document.getElementById("result");
+const output = document.getElementById("output");
+const badge = document.getElementById("badge");
+const hint = document.getElementById("hint");
+const copyButton = document.getElementById("copy");
+
+let generatedText = "";
+
+function getCount() {
+  let value = Math.floor(Number(count.value));
+  if (!Number.isFinite(value)) value = 1;
+  return Math.max(1, Math.min(10000, value));
+}
+
+function setCount(value) {
+  count.value = Math.max(1, Math.min(10000, Math.floor(value)));
+  updatePresets();
+}
+
+function updatePresets() {
+  document.querySelectorAll(".presets button").forEach(btn => {
+    btn.classList.toggle(
+      "active",
+      Number(btn.dataset.count) === Number(count.value)
+    );
+  });
+}
+
+message.addEventListener("input", () => {
+  document.getElementById("characters").textContent =
+    message.value.length.toLocaleString() + " / 2,000";
+});
+
+count.addEventListener("change", () => setCount(getCount()));
+
+document.getElementById("minus").onclick = () =>
+  setCount(getCount() - 1);
+
+document.getElementById("plus").onclick = () =>
+  setCount(getCount() + 1);
+
+document.querySelectorAll(".presets button").forEach(btn => {
+  btn.onclick = () => setCount(Number(btn.dataset.count));
+});
+
+document.getElementById("generate").onclick = () => {
+  if (!message.value.trim()) {
+    alert("Please enter your message first!");
+    message.focus();
+    return;
+  }
+
+  const total = getCount();
+
+  // Each message is placed on a separate line.
+  generatedText = Array(total).fill(message.value).join("\n");
+
+  output.value = generatedText;
+  badge.textContent = total.toLocaleString() +
+    (total === 1 ? " line" : " lines");
+
+  result.style.display = "block";
+  hint.textContent = "Every repetition is on its own new line.";
+  copyButton.textContent = "▢ Copy All Text";
+
+  result.scrollIntoView({
+    behavior: "smooth",
+    block: "nearest"
+  });
+};
+
+copyButton.onclick = async () => {
+  if (!generatedText) return;
+
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(generatedText);
+    } else {
+      output.focus();
+      output.select();
+      if (!document.execCommand("copy")) {
+        throw new Error("Copy unavailable");
+      }
+      output.setSelectionRange(0, 0);
+    }
+
+    copyButton.textContent = "✓ Copied Successfully!";
+    hint.textContent = "Copied! Now paste it into your chat.";
+  } catch (error) {
+    output.focus();
+    output.select();
+    hint.textContent = "Select the text and copy it manually.";
+  }
+};
+
+document.getElementById("download").onclick = () => {
+  if (!generatedText) return;
+
+  const blob = new Blob([generatedText], {
+    type: "text/plain;charset=utf-8"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "text-loop.txt";
+  link.click();
+
+  URL.revokeObjectURL(url);
+};
+
+updatePresets();
+</script>
+
+</body>
+</html>
